@@ -104,9 +104,11 @@ class DownloadPage(Page):
         path_vbox.Add(self.custom_file_name_btn, 0, wx.ALL & (~wx.TOP), self.FromDIP(6))
 
         self.max_download_slider = SliderBox(download_box, _("并行下载数"), 1, 10)
+        self.max_thread_slider = SliderBox(download_box, _("单任务分片并发数"), 1, 8)
 
         slider_vbox = wx.BoxSizer(wx.VERTICAL)
         slider_vbox.Add(self.max_download_slider, 0, wx.ALL | wx.EXPAND, self.FromDIP(6))
+        slider_vbox.Add(self.max_thread_slider, 0, wx.ALL & (~wx.TOP) | wx.EXPAND, self.FromDIP(6))
 
         self.video_quality_priority_box = PriorityBox(download_box, self.parent, _("画质优先级"), _("画质"), video_quality_priority, video_quality_priority_short, "video_quality_priority")
         self.audio_quality_priority_box = PriorityBox(download_box, self.parent, _("音质优先级"), _("音质"), audio_quality_priority, audio_quality_priority_short, "audio_quality_priority")
@@ -194,6 +196,7 @@ class DownloadPage(Page):
         Config.Temp.strict_naming = Config.Download.strict_naming
         
         self.max_download_slider.SetValue(Config.Download.max_download_count)
+        self.max_thread_slider.SetValue(Config.Download.max_thread_count)
 
         self.video_quality_priority_box.init_data()
         self.audio_quality_priority_box.init_data()
@@ -216,6 +219,7 @@ class DownloadPage(Page):
 
         Config.Download.path = self.path_box.GetValue()
         Config.Download.max_download_count = self.max_download_slider.GetValue()
+        Config.Download.max_thread_count = self.max_thread_slider.GetValue()
         Config.Download.add_independent_number = self.add_independent_number_chk.GetValue()
         Config.Download.number_type = self.number_type_choice.GetSelection()
         Config.Download.delete_history = self.delete_history_chk.GetValue()
